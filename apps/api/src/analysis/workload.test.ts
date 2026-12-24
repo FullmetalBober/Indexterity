@@ -712,7 +712,7 @@ describe("isRecurring", () => {
 // range alone, could not have served the sort it was admitted for. All five that
 // reached production were on queries the planner already served from an index.
 describe("recommendCreates and a sort it cannot name", () => {
-  // The production shape verbatim: msb-app.exercise, five live PROPOSED rows.
+  // The production shape verbatim: shop-app.product, five live PROPOSED rows.
   const servedByAnIndex: QueryShape = {
     equality: ["complex", "type", "primary"],
     sort: [],
@@ -807,7 +807,7 @@ describe("recommendCreates consolidation", () => {
   });
 
   // One finding recorded twice, because `Object.entries()` walked the filter in
-  // a different order. Both were proposed against msb-app.exercise.
+  // a different order. Both were proposed against shop-app.product.
   it("is one candidate for two recordings that differ only in range order", () => {
     const out = recommendCreates(
       [

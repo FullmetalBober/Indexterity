@@ -67,8 +67,8 @@ describe("directConnectionTo", () => {
 // in members.ts hid it. Measured against a requireTLS + --auth mongod: as-built
 // refused, +tls said "Authentication failed", +tls +authSource connected.
 describe("directConnectionTo carrying resolved SRV options", () => {
-  const ATLAS = "mongodb+srv://idx_ab12:pw@msb-db.hwrel.mongodb.net/msb-app?retryWrites=true";
-  const MEMBER = "msb-db-shard-00-02.hwrel.mongodb.net:27017";
+  const ATLAS = "mongodb+srv://idx_ab12:pw@shop-db.ab12c.mongodb.net/shop-app?retryWrites=true";
+  const MEMBER = "shop-db-shard-00-02.ab12c.mongodb.net:27017";
   const RESOLVED = { tls: true, authSource: "admin" };
 
   it("carries tls and authSource onto the plain string", () => {
@@ -105,7 +105,7 @@ describe("directConnectionTo carrying resolved SRV options", () => {
   });
 
   it("adds no authSource for a cluster that takes no credentials", () => {
-    const out = directConnectionTo("mongodb+srv://msb-db.hwrel.mongodb.net/msb-app", MEMBER, {
+    const out = directConnectionTo("mongodb+srv://shop-db.ab12c.mongodb.net/shop-app", MEMBER, {
       tls: true,
       authSource: null,
     });

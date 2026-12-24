@@ -530,8 +530,8 @@ describe("cluster lifecycle", () => {
   // node by the address it was reached at. On anything hosted those differ, and
   // both MongoDB clusters of the hosted deployment were affected by different
   // routes: a replica set whose members answer as `atlas-*` while the roster
-  // says `msb-db-*`, and a standalone answering as `mongodb-0:27017` against a
-  // roster saying `mongodb.dev.mystrengthbook.com:27017`. Every index row read
+  // says `shop-db-*`, and a standalone answering as `mongodb-0:27017` against a
+  // roster saying `mongodb.dev.example.com:27017`. Every index row read
   // "N not reported" while all N had reported.
   //
   // This suite's mongod is the standalone case: it answers as its container

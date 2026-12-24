@@ -10,7 +10,7 @@ function series(
   gaps: { read?: LatencyGap | null; write?: LatencyGap | null } = {},
 ): CollectionLatencySeries {
   return {
-    database: "msb-app",
+    database: "shop-app",
     collection,
     points: points.map((point, i) => ({
       capturedAt: `2026-08-0${i + 1}T00:00:00Z`,
@@ -57,14 +57,14 @@ describe("latencyCharts", () => {
     const { readSeries, writeSeries } = latencyCharts(collections, PALETTE);
 
     expect(readSeries.map((s) => s.label)).toEqual([
-      "msb-app.read-heavy",
-      "msb-app.also-read-heavy",
-      "msb-app.fourth-read",
-      "msb-app.third-read",
+      "shop-app.read-heavy",
+      "shop-app.also-read-heavy",
+      "shop-app.fourth-read",
+      "shop-app.third-read",
     ]);
     // The whole point: the write chart shows the collection that has writes, however
     // few samples it has, instead of four empty series.
-    expect(writeSeries.map((s) => s.label)).toEqual(["msb-app.written-to"]);
+    expect(writeSeries.map((s) => s.label)).toEqual(["shop-app.written-to"]);
   });
 
   it("leaves a chart empty only when nothing anywhere has that metric", () => {
@@ -86,8 +86,8 @@ describe("latencyCharts", () => {
       series("writes", [{ read: null, write: 40 }]),
     ];
     const { readSeries, writeSeries } = latencyCharts(collections, PALETTE);
-    const readColor = readSeries.find((s) => s.label === "msb-app.both")?.color;
-    const writeColor = writeSeries.find((s) => s.label === "msb-app.both")?.color;
+    const readColor = readSeries.find((s) => s.label === "shop-app.both")?.color;
+    const writeColor = writeSeries.find((s) => s.label === "shop-app.both")?.color;
     expect(readColor).toBe(writeColor);
     // And two different collections never share one, which is what the colour is for.
     const used = [...readSeries, ...writeSeries].map((s) => `${s.label}:${s.color}`);

@@ -133,7 +133,7 @@ export function CollectionsTable({ rows, loading }: { rows: CollectionRow[]; loa
       virtualize={{ maxHeight: 560, estimateRowHeight: 44 }}
       // Collection, Indexes, Index size, Read µs, Read Δ, Write µs, Write Δ,
       // Proposed. The namespace gets the lion's share because it is the only column
-      // holding something of unpredictable length — `msb-app.coach-reported-billing`
+      // holding something of unpredictable length — `shop-app.seller-reported-billing`
       // is not unusual — and everything after it is a short number under a header
       // that is wider than the value it labels.
       columnWidths={[340, 92, 116, 100, 92, 104, 92, 104]}

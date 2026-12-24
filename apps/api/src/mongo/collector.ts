@@ -840,8 +840,8 @@ export class MongoIndexCollector implements IndexCollector {
   // `hello.hosts`, the panel from the roster. On anything hosted those differ,
   // and they differed on both MongoDB clusters of the hosted deployment:
   //
-  //   replica set   roster msb-db-shard-00-0N.hwrel…   readings atlas-7eudp5-shard-00-0N.hwrel…
-  //   standalone    roster mongodb.dev.mystrengthbook.com:27017   readings mongodb-0:27017
+  //   replica set   roster shop-db-shard-00-0N.ab12c…   readings atlas-ab12cd-shard-00-0N.ab12c…
+  //   standalone    roster mongodb.dev.example.com:27017   readings mongodb-0:27017
   //
   // Nothing joined them, so `usageSplit` in the dashboard matched no reading to
   // any roster node and every index row read "N not reported" while all N had

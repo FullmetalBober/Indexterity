@@ -16,7 +16,7 @@ import { databaseUrl } from "./helpers";
 // the row, and because the thing worth proving is not the arithmetic but the
 // RANKING: the page sorts on this expression, and before the gate a shape seen
 // three times over two hours headed the customer's most-expensive-queries list.
-// On the hosted deployment that was `msb-app.exercise-tags` in third place, at
+// On the hosted deployment that was `shop-app.product-tags` in third place, at
 // 163 million documents a week, on one execution.
 
 const ORG = "1a7e0000-0000-4000-8000-00000000f003";
@@ -73,7 +73,7 @@ beforeAll(async () => {
     .onConflictDoNothing();
   await db.delete(workloadShapes).where(eq(workloadShapes.clusterId, CLUSTER));
   await db.insert(workloadShapes).values([
-    // Watched for a week and confirmed 275 times — the msb-app.video-record
+    // Watched for a week and confirmed 275 times — the shop-app.image-record
     // shape, which is high BECAUSE it is busy and must keep its number.
     shape("established", 50_000_000, 275, 168),
     // Three confirmations over two hours, projected to 163 million a week.
