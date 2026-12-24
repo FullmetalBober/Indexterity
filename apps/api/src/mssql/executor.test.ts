@@ -193,7 +193,7 @@ describe("MssqlIndexExecutor structural guards", () => {
     await expect(
       new MssqlIndexExecutor(conn, false).create(
         "db",
-        "dbo.ClientPlans",
+        "dbo.StorePlans",
         { ClientID: 1 },
         { partialFilterExpression: { IsActive: 1, IsDeleted: 0 } },
       ),

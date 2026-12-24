@@ -78,7 +78,7 @@ const session: EngineSession = {
   executor: () => executor,
   failureWatch: null,
   checkPrivileges: async () => null,
-  listDatabaseNames: async () => ["PlatformPlan"],
+  listDatabaseNames: async () => ["Catalog"],
   ping: async () => undefined,
   close: async () => undefined,
 };
@@ -134,8 +134,8 @@ beforeAll(async () => {
         type: "CREATE",
         state: "APPROVED",
         source: "WORKLOAD",
-        database: "PlatformPlan",
-        collection: "dbo.ClientPlans",
+        database: "Catalog",
+        collection: "dbo.StorePlans",
         indexName: "ClientID_1_DisplayOrder_1_partial",
         rationale: "Add an index on {ClientID, DisplayOrder} — collection scan seen 39×.",
         score: 70,
@@ -151,7 +151,7 @@ beforeAll(async () => {
         type: "CREATE",
         state: "APPROVED",
         source: "WORKLOAD",
-        database: "PlatformPlan",
+        database: "Catalog",
         collection: "dbo.Invoices",
         indexName: "ClientID_1_IssuedAt_-1",
         rationale: "Add an index on {ClientID, IssuedAt: -1} — collection scan seen 12×.",
@@ -179,7 +179,7 @@ beforeAll(async () => {
   });
   const shapeRow = (field: string, proposedIndex: string, weekly: number, seenDaysAgo: number) => ({
     clusterId,
-    database: "PlatformPlan",
+    database: "Catalog",
     collection: "dbo.Invoices",
     shape: shape(field),
     executions: 100,

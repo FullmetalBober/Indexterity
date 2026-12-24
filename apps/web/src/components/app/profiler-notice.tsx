@@ -10,7 +10,7 @@ import { PROFILER_RING_DOCS_HREF } from "~/lib/site";
 // it, and what can be read of that day is what the ring still holds. Where it
 // turns over sooner, a failure after the hide cannot be told from one that was
 // already happening, so only a query naming the index in a hint can roll the hide
-// back. On production, msb-app's 1 MB ring held about 47 minutes, and the only
+// back. On production, shop-app's 1 MB ring held about 47 minutes, and the only
 // place that said so was inside each HIDE line, after the hide.
 //
 // Above the table, beside the analysis note, because it is about how to read the

@@ -14,16 +14,16 @@ const watch = (database: string, reachMinutes: number | null): WatchedDatabase =
   ringReachAt: reachMinutes === null ? null : minutesBefore(reachMinutes),
 });
 
-// #642. Production's msb-app ring held about 47 minutes, and that was said only
+// #642. Production's shop-app ring held about 47 minutes, and that was said only
 // inside each HIDE line, after the hide.
 describe("ShortProfilerNotice", () => {
   it("names a database whose ring holds less than a day, and how to give it one", () => {
     renderInApp(
-      <ShortProfilerNotice watched={[watch("msb-app", 47), watch("reports", 2 * 1_440)]} />,
+      <ShortProfilerNotice watched={[watch("shop-app", 47), watch("reports", 2 * 1_440)]} />,
     );
 
     expect(
-      screen.getByText("The profiler on msb-app holds about 47 min of history"),
+      screen.getByText("The profiler on shop-app holds about 47 min of history"),
     ).toBeInTheDocument();
     expect(screen.getByText(/only a query that names the index in a hint/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Make system.profile bigger" })).toHaveAttribute(
@@ -34,7 +34,7 @@ describe("ShortProfilerNotice", () => {
   });
 
   it("lists every short ring when there is more than one", () => {
-    renderInApp(<ShortProfilerNotice watched={[watch("msb-app", 47), watch("analytics", 190)]} />);
+    renderInApp(<ShortProfilerNotice watched={[watch("shop-app", 47), watch("analytics", 190)]} />);
 
     expect(
       screen.getByText("Some profilers here hold less than a day of history"),
@@ -49,7 +49,7 @@ describe("ShortProfilerNotice", () => {
     const { container } = renderInApp(
       <ShortProfilerNotice
         watched={[
-          watch("msb-app", null),
+          watch("shop-app", null),
           { database: "quiet", ringCheckedAt: null, ringReachAt: null },
         ]}
       />,
