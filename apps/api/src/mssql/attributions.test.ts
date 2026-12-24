@@ -37,19 +37,19 @@ describe("a store that outlives its connection", () => {
   // so the second collector must find the first one's work.
   it("hands a second reader what the first one attributed", () => {
     const first = sharedAttributions(connectionFingerprint(CONN));
-    first.set("LoyaltyDB", plans(3));
+    first.set("ShopDB", plans(3));
 
     // A different object, as a rebuilt session's collector would have.
     const second = sharedAttributions(connectionFingerprint(CONN));
-    expect(second.get("LoyaltyDB")?.size).toBe(3);
+    expect(second.get("ShopDB")?.size).toBe(3);
   });
 
   it("keeps databases apart within one connection", () => {
     const store = sharedAttributions(connectionFingerprint(CONN));
-    store.set("LoyaltyDB", plans(3));
+    store.set("ShopDB", plans(3));
     store.set("ReportServer", plans(2, 100));
 
-    expect(store.get("LoyaltyDB")?.size).toBe(3);
+    expect(store.get("ShopDB")?.size).toBe(3);
     expect(store.get("ReportServer")?.size).toBe(2);
     expect(store.get("CMSdb")).toBeUndefined();
   });
@@ -58,10 +58,10 @@ describe("a store that outlives its connection", () => {
   // pool dooms its entry on exactly that change, and the string might now reach
   // a different server whose plan ids mean something else.
   it("does not share between connection strings", () => {
-    sharedAttributions(connectionFingerprint(CONN)).set("LoyaltyDB", plans(3));
+    sharedAttributions(connectionFingerprint(CONN)).set("ShopDB", plans(3));
     const rotated = sharedAttributions(connectionFingerprint(`${CONN}&applicationintent=readonly`));
 
-    expect(rotated.get("LoyaltyDB")).toBeUndefined();
+    expect(rotated.get("ShopDB")).toBeUndefined();
   });
 
   it("fingerprints without carrying the credential", () => {
@@ -103,11 +103,11 @@ describe("the ceiling", () => {
   it("gives up as little as it takes", () => {
     ceilingOf(10_000);
     const store = sharedAttributions(connectionFingerprint(CONN));
-    store.set("LoyaltyDB", plans(5_000));
+    store.set("ShopDB", plans(5_000));
     store.set("CMSdb", plans(5_100, 100_000));
 
     expect(attributionsHeld()).toBe(10_000);
-    expect(store.get("LoyaltyDB")?.size).toBe(4_900);
+    expect(store.get("ShopDB")?.size).toBe(4_900);
     expect(attributionBytesHeld()).toBeLessThanOrEqual(10_000 * EACH);
   });
 
@@ -141,12 +141,12 @@ describe("the ceiling", () => {
   it("trims a copy, so a map already handed out keeps its whole view", () => {
     ceilingOf(10_000);
     const store = sharedAttributions(connectionFingerprint(CONN));
-    store.set("LoyaltyDB", plans(6_000));
-    const reading = store.get("LoyaltyDB");
+    store.set("ShopDB", plans(6_000));
+    const reading = store.get("ShopDB");
     store.set("CMSdb", plans(6_000, 100_000));
 
     expect(reading?.size).toBe(6_000);
-    expect(store.get("LoyaltyDB")?.size).toBe(4_000);
+    expect(store.get("ShopDB")?.size).toBe(4_000);
   });
 
   // A plan that suggest has read carries its facts, and costs more for it.
@@ -198,14 +198,14 @@ describe("a store of one caller's own", () => {
   // `diagnose` and the unit tests build a collector with no session behind it.
   // They must not read or write the shared store.
   it("is isolated from the shared one", () => {
-    ownAttributions().set("LoyaltyDB", plans(3));
+    ownAttributions().set("ShopDB", plans(3));
     expect(attributionsHeld()).toBe(0);
-    expect(sharedAttributions(connectionFingerprint(CONN)).get("LoyaltyDB")).toBeUndefined();
+    expect(sharedAttributions(connectionFingerprint(CONN)).get("ShopDB")).toBeUndefined();
   });
 
   it("still remembers within itself", () => {
     const mine = ownAttributions();
-    mine.set("LoyaltyDB", plans(3));
-    expect(mine.get("LoyaltyDB")?.size).toBe(3);
+    mine.set("ShopDB", plans(3));
+    expect(mine.get("ShopDB")?.size).toBe(3);
   });
 });

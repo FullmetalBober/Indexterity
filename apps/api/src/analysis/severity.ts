@@ -47,9 +47,9 @@ export const MIN_WEEKLY_DOCS_EXAMINED = 1_000_000;
 // it is not is a claim about a WEEK, and the workload page both ranks by and
 // prints the result as one.
 //
-// Measured on the hosted deployment: `msb-app.exercise-tags` ranked THIRD in the
+// Measured on the hosted deployment: `shop-app.product-tags` ranked THIRD in the
 // customer's most-expensive-queries list at 163 million documents a week, from a
-// row two hours old, confirmed three times, on ONE execution. `msb-app.comment`
+// row two hours old, confirmed three times, on ONE execution. `shop-app.comment`
 // showed 32 million a week from a single sighting. 33 of 202 shapes carrying a
 // weekly figure had been watched for under a day or confirmed fewer than twelve
 // times; two of them were in the page's top ten.

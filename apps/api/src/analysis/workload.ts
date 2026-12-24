@@ -40,7 +40,7 @@ export function isRecurring(shape: QueryShape, options: WorkloadOptions): boolea
 // author never chose and the driver does not promise. Two recordings of one
 // query shape can therefore differ only in it, which is how the hosted cluster
 // came to have BOTH `order_1_utcDate_1_user_1` and `order_1_user_1_utcDate_1`
-// proposed against `msb-app.exercise` at the same time: one finding, two
+// proposed against `shop-app.product` at the same time: one finding, two
 // indexes, from a difference that was never in the query.
 //
 // Safe because only the FIRST range field gets a tight bound; the rest are
